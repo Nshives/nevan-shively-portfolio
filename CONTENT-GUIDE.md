@@ -23,7 +23,7 @@ The first 38 projects were generated from the approved export, `../Claude Work/p
   - images → `<name>.jpg`, max 2400 px wide. `next/image` makes the AVIF/WebP sizes.
   - videos → `<name>.mp4` (1080p H.264, up to 4 Mbps, faststart, under ~40 MB, sound kept) + `<name>.jpg` poster. Add `--mute` to drop sound. Pieces too long to stay under 40 MB at a good bitrate drop to 720p.
   - Flatten PSDs to PNG first.
-- Long pieces are better on **Vimeo** once uploaded: swap the block for `{ type: "vimeo", id: "123456789", title: "…", poster: "/media/slug/x.jpg" }`.
+- Long pieces are better on **Vimeo** once uploaded (to move: Hunger Games, CHAIN, Aliens, Song of Orpheus playthrough, Benthic Zone, Las Vegas, Fifty-Two, Artist Statement, the Café film, the reel): swap the block for `{ type: "vimeo", id: "123456789", title: "…", poster: "/media/slug/x.jpg" }`.
 - `.psd`, `.mov`, `.step`, `.blend` and friends are in `.gitignore`, so originals can't be committed by accident.
 
 ## Project file

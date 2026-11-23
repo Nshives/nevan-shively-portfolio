@@ -17,7 +17,11 @@ const coffee = projects.find((p: any) => p.slug === "coffee-maker");
 Object.assign(coffee, { tools: "Python · Onshape", aiLabel: "AI-assisted" });
 coffee.blocks[0].text = coffee.blocks[0].text.replace("to build the CAD model.", "to build the CAD model, which I then refined in Onshape.");
 
+// Rebuilt by hand from BUILD-HANDOFF-3 (new media and sections), so no longer match the export.
+const HAND_EDITED = new Set(["cafe-props", "comp-battiger"]);
+
 for (const p of projects) {
+  if (HAND_EDITED.has(p.slug)) continue;
   const { data: d } = matter(fs.readFileSync(path.join(ROOT, "content", "projects", `${p.slug}.mdx`), "utf8"));
   for (const k of ["title", "term", "date", "role", "description", "foundational", "featured", "group"]) if (d[k] !== p[k]) fail(p.slug, `${k}: ${d[k]} ≠ ${p[k]}`);
   if ((d.aiLabel ?? null) !== p.aiLabel) fail(p.slug, "aiLabel");
@@ -39,4 +43,4 @@ for (const p of projects) {
     for (const f of files(b)) if (!fs.existsSync(path.join(ROOT, "public", f))) fail(p.slug, `missing ${f}`);
   }
 }
-console.log(bad ? `${bad} problem(s)` : `all ${projects.length} projects match`);
+console.log(bad ? `${bad} problem(s)` : `all ${projects.length - HAND_EDITED.size} exported projects match (${HAND_EDITED.size} edited by hand)`);

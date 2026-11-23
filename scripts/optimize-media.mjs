@@ -8,6 +8,8 @@
 // Videos (mov/mp4/mkv/webm) → <name>.mp4 (1080p H.264, up to 4 Mbps, under ~40 MB,
 //   keeps sound) and a <name>.jpg poster. Add --mute to drop the sound, or
 //   --max-mb=75 to let something important stay 1080p past the usual limit.
+// For a single file, --name=hero sets the output name and --poster-at=5 picks the
+//   poster frame in seconds (default 15% in).
 //
 // Originals are never modified. Needs ffmpeg on PATH for video.
 import fs from "node:fs";
@@ -20,7 +22,9 @@ const VID = new Set([".mov", ".mp4", ".m4v", ".mkv", ".webm"]);
 
 const args = process.argv.slice(2);
 const mute = args.includes("--mute");
-const maxMB = Number(args.find((a) => a.startsWith("--max-mb="))?.split("=")[1]) || undefined;
+const flag = (n) => args.find((a) => a.startsWith(`--${n}=`))?.split("=")[1];
+const maxMB = Number(flag("max-mb")) || undefined;
+const posterAt = flag("poster-at") !== undefined ? Number(flag("poster-at")) : undefined;
 const [slug, ...inputs] = args.filter((a) => !a.startsWith("--"));
 if (!slug || !inputs.length) {
   console.error("Usage: npm run media -- <slug> <file or folder> [more…] [--mute]");
@@ -31,7 +35,7 @@ const outDir = path.resolve("public", "media", slug);
 fs.mkdirSync(outDir, { recursive: true });
 
 const files = inputs.flatMap((p) => (fs.statSync(p).isDirectory() ? fs.readdirSync(p).map((f) => path.join(p, f)) : [p]));
-const name = (f) => path.basename(f, path.extname(f)).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const name = (f) => (flag("name") ?? path.basename(f, path.extname(f))).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 for (const f of files) {
   const ext = path.extname(f).toLowerCase();
@@ -42,7 +46,7 @@ for (const f of files) {
   } else if (VID.has(ext)) {
     encodeVideo(f, `${base}.mp4`, { audio: !mute, ...(maxMB ? { maxMB } : {}) });
     const frame = path.join(os.tmpdir(), `${name(f)}-poster.png`);
-    grabFrame(f, probe(f).duration * 0.15, frame);
+    grabFrame(f, posterAt ?? probe(f).duration * 0.15, frame);
     await optimizeImage(frame, `${base}.jpg`);
     fs.rmSync(frame);
     report(`${base}.mp4`);

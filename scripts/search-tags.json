@@ -1,11 +1,10 @@
 {
   "maya-tools": ["tools", "tool development", "Python scripting", "Maya scripting", "scripts", "automation", "pipeline", "technical art", "artist tools", "modeling", "topology", "quad topology", "n-gons", "procedural", "curves", "vines"],
-  "cafe-props": ["3D", "environment art", "environment", "set dressing", "props", "asset creation", "modeling", "UV mapping", "texturing", "wireframes", "real-time", "scene assembly", "foliage", "cloth sim"],
+  "cafe-props": ["3D", "environment art", "environment", "set dressing", "props", "asset creation", "modeling", "UV mapping", "texturing", "wireframes", "real-time", "scene assembly", "foliage", "cloth sim", "lighting", "Unreal Engine cinematic", "camera animation"],
   "comp-ferris": ["compositing", "VFX", "still composite", "plate", "image integration"],
   "comp-manual-roto": ["compositing", "VFX", "roto", "rotoscoping", "matte", "cutout", "live action", "footage", "image integration"],
   "comp-ai-roto": ["compositing", "VFX", "roto", "rotoscoping", "machine learning", "AI tools", "CopyCat", "matte", "live action", "footage", "AI-assisted workflow"],
   "comp-plane": ["compositing", "VFX", "tracking", "keying", "plates", "aerial", "moving camera", "live action", "image integration"],
-  "comp-battiger": ["compositing", "VFX", "tracking", "roto", "keying", "plates", "motion blur", "creature", "head replacement", "image integration"],
   "organic-objects": ["3D", "sculpting", "digital sculpting", "organic modeling", "modeling", "retopology", "Quad Draw", "low poly", "high poly", "detail projection", "texturing", "creature"],
   "animation-challenge": ["film", "short film", "animated short", "animation", "compositing", "editing", "video editing", "sound design", "animatic", "storyboards", "story", "post-production", "team", "collaboration", "competition"],
   "coffee-maker": ["hardware", "maker", "electronics", "microcontroller", "Arduino", "firmware", "stepper motor", "wiring", "CAD", "3D printing", "prototype", "physical prototype", "fabrication", "mechanical design", "gears", "product design", "creative technology", "code", "programming"],
@@ -36,5 +35,6 @@
   "trickshot": ["VFX", "compositing", "masking", "explosion", "effects", "2D animation", "sports", "live action"],
   "forty-eight": ["film", "short film", "editing", "video editing", "Best Editing", "award", "competition", "compositing", "VFX", "story", "camera", "48 Hour Film Project", "team", "collaboration"],
   "aliens": ["film", "broadcast", "journalism", "VFX", "compositing", "sci-fi", "masking", "3D animation", "editing", "video editing", "lightning", "floating effect", "shooting"],
-  "auction-video": ["film", "video", "video editing", "editing", "3D", "3D animation", "animation", "event video", "promotional video"]
+  "auction-video": ["film", "video", "video editing", "editing", "3D", "3D animation", "animation", "event video", "promotional video"],
+  "comp-frankenstein": ["compositing", "VFX", "tracking", "roto", "keying", "plates", "motion blur", "creature", "head replacement", "image integration", "fire", "atmospherics", "multi-plate compositing"]
 }
