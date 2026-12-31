@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Block, Hero } from "@/lib/schema";
+import { LoopVideo } from "./LoopVideo";
 
 export function Corners() {
   return (
@@ -18,7 +19,7 @@ export function Caption({ text }: { text?: string }) {
   return text ? <figcaption className="mono text-[11px] text-dim">{text}</figcaption> : null;
 }
 
-// Videos: 16:9, contained on black, with controls and sound.
+// Videos: 16:9, contained on black, with controls and sound. `loop` clips play muted on their own.
 export function Player({ m }: { m: Extract<Hero, { type: "video" | "vimeo" }> }) {
   if (m.type === "vimeo") {
     const src = `https://player.vimeo.com/video/${m.id.replace("/", "?h=")}${m.id.includes("/") ? "&" : "?"}dnt=1`;
@@ -28,7 +29,9 @@ export function Player({ m }: { m: Extract<Hero, { type: "video" | "vimeo" }> })
       </div>
     );
   }
-  return <video src={m.src} poster={m.poster} controls playsInline preload="none" className="block w-full object-contain bg-black border border-line" style={{ aspectRatio: "16/9" }} />;
+  const look = { className: "block w-full object-contain bg-black border border-line", style: { aspectRatio: "16/9" } };
+  if (m.loop) return <LoopVideo src={m.src} poster={m.poster} {...look} />;
+  return <video src={m.src} poster={m.poster} controls playsInline preload="none" {...look} />;
 }
 
 // An image in a frame of a set shape, as used by heroes and grids.

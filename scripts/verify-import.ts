@@ -17,6 +17,9 @@ const coffee = projects.find((p: any) => p.slug === "coffee-maker");
 Object.assign(coffee, { tools: "Python · Onshape", aiLabel: "AI-assisted" });
 coffee.blocks[0].text = coffee.blocks[0].text.replace("to build the CAD model.", "to build the CAD model, which I then refined in Onshape.");
 
+// Featured projects moved down one when Toon Shader took second place (BUILD-HANDOFF-4).
+for (const p of projects) if (p.featuredOrder >= 2) p.featuredOrder++;
+
 // Rebuilt by hand from BUILD-HANDOFF-3 (new media and sections), so no longer match the export.
 const HAND_EDITED = new Set(["cafe-props", "comp-battiger"]);
 

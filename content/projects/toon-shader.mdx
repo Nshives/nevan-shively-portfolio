@@ -1,0 +1,117 @@
+---
+slug: toon-shader
+title: Toon Shader + Dissolve
+term: Fall 2026
+date: 2026-12
+foundational: false
+featured: true
+order: 2
+group: 3d
+archiveOrder: 0
+meta: Unreal Engine · HLSL · personal
+role: Solo · personal
+tools:
+  - Unreal Engine 5.8
+  - HLSL
+discipline:
+  - 3D
+  - Technical Art
+tags:
+  - technical art
+  - tech art
+  - shaders
+  - shader development
+  - materials
+  - material editor
+  - HLSL
+  - Custom node
+  - Unreal Engine
+  - UE5
+  - real-time
+  - game art
+  - stylized
+  - toon shading
+  - cel shading
+  - NPR
+  - lighting
+  - rim light
+  - specular
+  - outline
+  - inverted hull
+  - dissolve
+  - VFX
+  - noise
+  - games
+aiLabel: AI-assisted
+description: 'A toon shader and dissolve effect I built in Unreal Engine 5.8 to learn shader creation, with a little HLSL. Shown on a diving helmet, next to its original realistic material.'
+hero:
+  type: video
+  src: /media/toon-shader/toon-shader.mp4
+  poster: /media/toon-shader/toon-shader.jpg
+  loop: true
+blocks:
+  - type: text
+    heading: Process
+    text: 'I built the toon look in layers, working through a toon material workbook with Claude as my tutor. First two-tone lighting, where the light and shadow split follows the scene’s sun. Then a rim light on the shadow side only, a hard-edged specular highlight from the half-vector, and an inverted-hull outline. The dissolve is a Custom HLSL node: a noise texture masks the model away, with a glowing band along the edge.'
+  - type: subheading
+    text: Before and after
+  - type: image
+    src: /media/toon-shader/toon-compare.jpg
+    alt: 'Diving helmet split down the middle: original realistic material on the left, toon shader on the right'
+    width: 1600
+    height: 900
+    caption: Original material vs. toon shader
+  - type: subheading
+    text: Building it up
+  - type: grid
+    minColumnWidth: 520px
+    aspect: 16/9
+    fit: cover
+    items:
+      - type: image
+        src: /media/toon-shader/toon-two-tone.jpg
+        alt: 'Toon Shader: two-tone lighting'
+        width: 1600
+        height: 900
+        caption: Two-tone lighting, follows the scene sun
+      - type: image
+        src: /media/toon-shader/toon-rim.jpg
+        alt: 'Toon Shader: rim light'
+        width: 1600
+        height: 900
+        caption: + Rim light, shadow side only
+      - type: image
+        src: /media/toon-shader/toon-spec.jpg
+        alt: 'Toon Shader: specular highlight'
+        width: 1600
+        height: 900
+        caption: + Hard-edged specular highlight
+      - type: image
+        src: /media/toon-shader/toon-outline.jpg
+        alt: 'Toon Shader: outline'
+        width: 1600
+        height: 900
+        caption: + Inverted-hull outline
+  - type: subheading
+    text: Dissolve
+  - type: grid
+    minColumnWidth: 340px
+    aspect: 16/9
+    fit: cover
+    items:
+      - type: image
+        src: /media/toon-shader/toon-dissolve-1.jpg
+        alt: 'Dissolve: noise mask starting to eat away the helmet'
+        width: 1600
+        height: 900
+      - type: image
+        src: /media/toon-shader/toon-dissolve-2.jpg
+        alt: 'Dissolve: glowing edges spreading across the helmet'
+        width: 1600
+        height: 900
+      - type: image
+        src: /media/toon-shader/toon-dissolve-3.jpg
+        alt: 'Dissolve: helmet almost gone'
+        width: 1600
+        height: 900
+---

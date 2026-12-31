@@ -32,6 +32,7 @@ export const reel = {
 // Suggested searches under the search box.
 export const searchChips: { label: string; query: string }[] = [
   { label: "3D / Maya", query: "3D artist intern: model, UV and texture props in Maya for real-time scenes." },
+  { label: "Tech art / shaders", query: "Technical artist intern: build stylized materials and shaders in Unreal Engine, including HLSL." },
   { label: "Compositing", query: "Junior compositor: keying, roto and integrating CG into live plates in Nuke." },
   { label: "Tools / Python", query: "Pipeline or tools intern: write Python scripts that automate repetitive artist work in Maya." },
   { label: "Gameplay programming", query: "Gameplay programmer intern: prototype mechanics, timing systems and UI in code." },
@@ -79,4 +80,7 @@ export const searchSynonyms: string[][] = [
   ["shooting", "cinematography", "camera"],
   ["rendering", "render", "renders", "rendered"],
   ["simulation", "simulations", "sim", "sims"],
+  ["shader", "shaders"],
+  ["material", "materials"],
+  ["technical art", "tech art", "technical artist", "tech artist"],
 ];

@@ -60,6 +60,7 @@ blocks:
   - { type: text, heading: Process, text: "Paragraph.\n\nSecond paragraph." }
   - { type: subheading, text: "Separates pieces on one page" }
   - { type: video, src: /media/slug/x.mp4, poster: /media/slug/x.jpg, caption: "Optional" }
+  - { type: video, src: /media/slug/x.mp4, poster: /media/slug/x.jpg, loop: true }   # silent clip: autoplays muted and loops
   - { type: vimeo, id: "123456789", title: "Full film", poster: /media/slug/x.jpg }
   - { type: image, src: /media/slug/x.jpg, alt: "What's in it", width: 1920, height: 1080, caption: "Optional" }  # full width, uncropped
   - type: grid

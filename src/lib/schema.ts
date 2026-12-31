@@ -17,6 +17,7 @@ const video = z.object({
   type: z.literal("video"),
   src: path,
   poster: path.optional(),
+  loop: z.boolean().optional(), // plays muted on its own and loops, for silent clips
   caption: z.string().optional(),
 }).strict();
 
