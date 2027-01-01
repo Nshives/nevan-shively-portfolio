@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { getFeatured, loadProjects, searchableText } from "@/lib/projects";
-import { isTodo, termLabel } from "@/lib/schema";
+import { getFeatured, loadProjects, toIndexEntry } from "@/lib/projects";
 import type { IndexEntry } from "@/lib/search";
 import { reel } from "@/config/site";
 import { Reel } from "@/components/Reel";
@@ -8,26 +7,7 @@ import { Search } from "@/components/Search";
 import { ProjectCard, thumbSrc } from "@/components/Cards";
 
 // Search index, built at build time and shipped to the client with the page.
-function buildIndex(): IndexEntry[] {
-  return loadProjects().map((p) => {
-    const tools = p.tools.filter((t) => !isTodo(t));
-    return {
-      slug: p.slug,
-      title: p.title,
-      term: termLabel(p.term),
-      discipline: p.discipline,
-      tags: p.tags,
-      tools,
-      role: p.role ?? "",
-      // Search weight: featured work counts most, foundational least.
-      tier: p.featured ? 1 : p.foundational ? 3 : 2,
-      foundational: p.foundational,
-      thumb: thumbSrc(p),
-      thumbPos: p.thumbPos,
-      body: searchableText(p),
-    };
-  });
-}
+const buildIndex = (): IndexEntry[] => loadProjects().map((p) => ({ ...toIndexEntry(p), thumb: thumbSrc(p) }));
 
 // Reel: the configured reel, else the first featured project with a video, silent.
 function reelSource() {

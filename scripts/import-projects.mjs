@@ -33,6 +33,7 @@ projects.find((p) => p.slug === "sad-3").tools = "Ink pen";
 // Nevan: match the résumé.
 const coffee = projects.find((p) => p.slug === "coffee-maker");
 Object.assign(coffee, { tools: "Python · Onshape", aiLabel: "AI-assisted" });
+for (const slug of ["song-of-orpheus", "programmed-patterns"]) projects.find((p) => p.slug === slug).aiLabel = null; // his own work, AI only as a teacher
 coffee.blocks[0].text = coffee.blocks[0].text.replace("to build the CAD model.", "to build the CAD model, which I then refined in Onshape.");
 
 // Files renamed since the export.

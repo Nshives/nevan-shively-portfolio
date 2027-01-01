@@ -76,10 +76,10 @@ The only written sections are the **description** and **Process**. A paragraph w
 
 ### AI build labels
 
-One honest label per project:
+The label is only for projects where AI wrote part of the work or operated the software. Using AI to learn, explain or troubleshoot doesn't count: leave the label off and don't mention it in the text.
 
 - **Built solo**: he wrote it. Occasional troubleshooting help is fine.
-- **AI-assisted**: AI as tutor or debugger. The architecture is his.
+- **AI-assisted**: AI wrote or built some of the pieces. The architecture is his.
 - **AI-accelerated**: significant generation, directed and understood by him.
 
 If unknown, leave the field out and ask Nevan. Never guess.
@@ -107,4 +107,6 @@ If unknown, leave the field out and ask Nevan. Never guess.
 | Logo | `public/logo-mark-nav.svg`, favicon `src/app/icon.svg` |
 | Colors and type | `src/app/globals.css` (`@theme` tokens) |
 | Fonts (Encamp swap) | `src/app/layout.tsx` |
+| Words for tools or work that isn't on the site (Unity → games), shown as "related to …" | `src/config/site.ts` → `relatedTerms` |
+| Try a search, or check them all | `npm run search:try -- "shader"`, or with no words after it |
 | Search scoring | `src/lib/search.ts` |

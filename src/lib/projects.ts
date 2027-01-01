@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import { frontmatterSchema, termRank, type Project } from "./schema";
+import { frontmatterSchema, isTodo, termLabel, termRank, type Project } from "./schema";
+import type { IndexEntry } from "./search";
 
 export const PROJECTS_DIR = path.join(process.cwd(), "content", "projects");
 
@@ -73,11 +74,30 @@ export function getRelated(project: Project, n = 3) {
 
 // All written text on a project, for the search index.
 export function searchableText(p: Project) {
-  const parts = [p.description ?? "", p.searchText];
+  const parts = [p.description ?? "", p.searchText, p.aiLabel ?? ""];
+  if (/\d{4}$/.test(p.term)) parts.push(p.term); // "Fall 2026"
   for (const b of p.blocks) {
     if (b.type === "text" || b.type === "subheading") parts.push(b.text);
     if (b.type === "image" || b.type === "video" || b.type === "vimeo") parts.push(b.caption ?? "");
     if (b.type === "grid") parts.push(...b.items.map((i) => i.caption ?? ""));
   }
   return parts.filter((t) => t && !/^\[.*\]$/.test(t.trim())).join(" ");
+}
+
+// What the search sees of a project.
+export function toIndexEntry(p: Project): IndexEntry {
+  return {
+    slug: p.slug,
+    title: p.title,
+    term: termLabel(p.term),
+    discipline: p.discipline,
+    tags: p.tags,
+    tools: p.tools.filter((t) => !isTodo(t)),
+    role: p.role ?? "",
+    // Search weight: featured work counts most, foundational least.
+    tier: p.featured ? 1 : p.foundational ? 3 : 2,
+    foundational: p.foundational,
+    thumbPos: p.thumbPos,
+    body: searchableText(p),
+  };
 }

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FOUNDATIONAL_CAP, FOUNDATIONAL_THRESHOLD, searchIndex, type IndexEntry, type SearchHit } from "@/lib/search";
-import { searchChips, searchSynonyms } from "@/config/site";
+import { relatedTerms, searchChips, searchSynonyms } from "@/config/site";
 import { Thumb } from "./Media";
 
 // Search panel + inline results. The query (and the foundational checkbox) are
@@ -55,12 +55,13 @@ export function Search({ index }: { index: IndexEntry[] }) {
     syncUrl(ran, v);
   };
 
-  const hits = useMemo(() => (ran ? searchIndex(index, ran, searchSynonyms) : []), [index, ran]);
+  const hits = useMemo(() => (ran ? searchIndex(index, ran, searchSynonyms, relatedTerms) : []), [index, ran]);
   const main = hits.filter((h) => !h.entry.foundational);
   const foundAll = hits.filter((h) => h.entry.foundational);
   const foundTop = foundAll.filter((h) => h.score >= FOUNDATIONAL_THRESHOLD).slice(0, FOUNDATIONAL_CAP);
-  const foundShown = includeAll ? foundAll : foundTop;
-  const hiddenCount = foundAll.length - foundTop.length;
+  // With nothing else to show, weaker foundational matches beat an empty page.
+  const foundShown = includeAll || main.length === 0 ? foundAll : foundTop;
+  const hiddenCount = foundAll.length - foundShown.length;
   const activeChip = searchChips.find((c) => c.query === query)?.label;
 
   return (
